@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Mama ♡</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #ffe6ea, #fff7f8, #f7d9ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .overlay {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(3px);
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 40px;
+      width: 90%;
+      max-width: 600px;
+      animation: fadeIn 2s ease;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      letter-spacing: 3px;
+      color: #9b6b75;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: #5c3b44;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .message {
+      font-size: 1rem;
+      color: #6b4b54;
+      line-height: 1.8;
+      margin-bottom: 35px;
+    }
+
+    .button {
+      text-decoration: none;
+      background: white;
+      color: #b05c72;
+      padding: 15px 35px;
+      border-radius: 999px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .button:hover {
+      transform: translateY(-4px);
+      background: #fff0f4;
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255,255,255,0.8);
+      font-size: 20px;
+      animation: float 8s linear infinite;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(-120vh);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    audio {
+      display: none;
+    }
+
+    .music-note {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      color: #9b6b75;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay"></div>
+
+  <div class="container">
+    <p class="subtitle">MOTHER'S DAY 2026</p>
+
+    <h1>
+      For The Woman
+      Who Gave Me Everything
+    </h1>
+
+    <p class="message">
+      This is not just a message.
+      <br><br>
+      It's a small world made from love,
+      gratitude,
+      memories,
+      and all the things I could never fully say out loud.
+      <br><br>
+      Happy Mother’s Day, Mama.
+    </p>
+
+    <a href="page1.html" class="button">
+      Begin the Journey ♡
+    </a>
+  </div>
+
+  <div class="music-note">
+    ♫ playing in the background
+  </div>
+
+  <!-- MUSIC -->
+  <audio autoplay loop>
+    <source src="music.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '♡';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+      heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
